@@ -1,0 +1,6 @@
+{
+  "name": "CGA.4ART Tattoo Studio",
+  "description": "Bespoke dark arts, precision stippling, and whipshading tattooing workspace in La Plata.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

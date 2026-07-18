@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,400;0,500;0,700;0,800;0,900;1,400;1,700&family=Hanken+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&family=La+Belle+Aurore&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-background: #121414;
+  --color-surface: #121414;
+  --color-surface-container: #1f2020;
+  --color-surface-container-lowest: #0d0e0f;
+  --color-primary: #ffffff;
+  --color-on-background: #e3e2e2;
+  --color-on-surface: #e3e2e2;
+  --color-on-surface-variant: #c4c7c8;
+  --color-outline: #8e9192;
+  --color-error: #ffb4ab;
+
+  --font-sans: "Hanken Grotesk", sans-serif;
+  --font-headline: "Epilogue", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-script: "La Belle Aurore", cursive;
+}
+
+@layer utilities {
+  .outline-text {
+    -webkit-text-stroke: 2px #ffffff;
+    color: transparent;
+  }
+  
+  .outline-text-sm {
+    -webkit-text-stroke: 1px #ffffff;
+    color: transparent;
+  }
+
+  /* Custom glassmorphism and filters */
+  .grayscale-hover {
+    filter: grayscale(100%);
+    transition: filter 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .grayscale-hover:hover {
+    filter: grayscale(0%);
+  }
+
+  /* Brutalist border box-shadow */
+  .brutalist-shadow {
+    box-shadow: 4px 4px 0px 0px #ffffff;
+  }
+
+  .brutalist-shadow-hover:hover {
+    box-shadow: 4px 4px 0px 0px #ffffff;
+    transform: translate(-2px, -2px);
+  }
+
+  .brutalist-shadow-red {
+    box-shadow: 4px 4px 0px 0px #ffb4ab;
+  }
+}
+
+/* Custom scrollbar for brutalist aesthetic */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0e0f;
+}
+::-webkit-scrollbar-thumb {
+  background: #ffffff;
+  border: 1px solid #0d0e0f;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c4c7c8;
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Marquee infinite scroll animation */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 25s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
